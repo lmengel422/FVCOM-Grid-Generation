@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+venv/
+env/
+ENV/
+.vscode/
+__pycache__/
+*.py[cod]
+
+# Mesh cache
+mesh_cache/
+
+# Generated mesh and plot outputs
+*.msh
+*.nc
+mesh_map.png

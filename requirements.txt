@@ -1,0 +1,11 @@
+gmsh
+numpy
+requests
+pyshp
+shapely
+xarray
+netCDF4
+scipy
+matplotlib
+contextily
+pyproj
