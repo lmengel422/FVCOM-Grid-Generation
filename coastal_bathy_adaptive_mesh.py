@@ -4,6 +4,9 @@ import math
 import zipfile
 from pathlib import Path
 
+# Attribution: parts of the bathymetry/coastal meshing workflow were adapted from
+# https://github.com/emmashie/model-agent/blob/main/agents/llm_grid_agent.py
+
 import gmsh
 import numpy as np
 import requests

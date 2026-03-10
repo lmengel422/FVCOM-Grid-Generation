@@ -84,3 +84,9 @@ Output:
 
 - The first coastal run downloads global bathymetry and Natural Earth land polygons; later runs reuse cached files.
 - If plotting a projected coastal mesh, keep the `.json` sidecar next to the `.msh` file so coordinates can be converted back to lon/lat.
+
+## Attribution
+
+- Parts of the bathymetry/coastal mesh workflow in this project were adapted from:
+	https://github.com/emmashie/model-agent/blob/main/agents/llm_grid_agent.py
+- Please refer to the upstream repository for original context, updates, and licensing details.
