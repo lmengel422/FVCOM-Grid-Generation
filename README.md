@@ -13,6 +13,7 @@ Utilities and examples for generating 2D Gmsh meshes, including adaptive coastal
 
 - Python 3.10+
 - Internet access for first-time coastal data downloads
+- Gmsh desktop application (https://gmsh.info/) if you want to open meshes in the Gmsh GUI interface
 
 Install Python dependencies:
 
@@ -36,10 +37,23 @@ These produce:
 
 ## Coastal adaptive mesh generation
 
-Generate a mesh for a geographic bounding box:
+Run interactively and enter coordinates at prompts (press Enter after each value):
 
 ```bash
-python coastal_bathy_adaptive_mesh.py --lat-min 46.0 --lat-max 49.0 --lon-min -125.0 --lon-max -122.0
+python coastal_bathy_adaptive_mesh.py
+```
+
+Prompt sequence:
+
+- `Enter lat-min:`
+- `Enter lat-max:`
+- `Enter lon-min:`
+- `Enter lon-max:`
+
+You can also pass coordinates directly with flags:
+
+```bash
+python coastal_bathy_adaptive_mesh.py --lat-min 44.8 --lat-max 52.0 --lon-min -129.0 --lon-max -121.0
 ```
 
 Optional arguments:

@@ -1,3 +1,4 @@
+# Note: To open meshes in the Gmsh GUI interface, install the standalone Gmsh desktop app from https://gmsh.info/.
 gmsh
 numpy
 requests

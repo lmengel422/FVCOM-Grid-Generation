@@ -384,10 +384,10 @@ def parse_args():
     parser = argparse.ArgumentParser(
         description="Generate a coastal adaptive mesh refined near coastlines and shallow bathymetry."
     )
-    parser.add_argument("--lat-min", type=float, required=True, help="Southern latitude bound.")
-    parser.add_argument("--lat-max", type=float, required=True, help="Northern latitude bound.")
-    parser.add_argument("--lon-min", type=float, required=True, help="Western longitude bound.")
-    parser.add_argument("--lon-max", type=float, required=True, help="Eastern longitude bound.")
+    parser.add_argument("--lat-min", type=float, help="Southern latitude bound.")
+    parser.add_argument("--lat-max", type=float, help="Northern latitude bound.")
+    parser.add_argument("--lon-min", type=float, help="Western longitude bound.")
+    parser.add_argument("--lon-max", type=float, help="Eastern longitude bound.")
     parser.add_argument(
         "--output-mesh",
         default="coastal_adaptive_mesh.msh",
@@ -406,12 +406,30 @@ def parse_args():
     return parser.parse_args()
 
 
+def prompt_float(prompt_text: str) -> float:
+    while True:
+        value = input(prompt_text).strip()
+        try:
+            return float(value)
+        except ValueError:
+            print("Invalid number. Please enter a numeric value.")
+
+
+def resolve_bbox_args(args):
+    lat_min = args.lat_min if args.lat_min is not None else prompt_float("Enter lat-min: ")
+    lat_max = args.lat_max if args.lat_max is not None else prompt_float("Enter lat-max: ")
+    lon_min = args.lon_min if args.lon_min is not None else prompt_float("Enter lon-min: ")
+    lon_max = args.lon_max if args.lon_max is not None else prompt_float("Enter lon-max: ")
+    return lat_min, lat_max, lon_min, lon_max
+
+
 def main():
     args = parse_args()
+    lat_min, lat_max, lon_min, lon_max = resolve_bbox_args(args)
     builder = CoastalAdaptiveMeshBuilder(output_dir=args.cache_dir)
     mesh_path = builder.build_mesh(
-        lat_range=(args.lat_min, args.lat_max),
-        lon_range=(args.lon_min, args.lon_max),
+        lat_range=(lat_min, lat_max),
+        lon_range=(lon_min, lon_max),
         output_mesh=args.output_mesh,
         open_gui=args.show_gui,
     )
